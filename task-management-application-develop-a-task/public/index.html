@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taskdesk</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section id="authView" class="auth-shell">
+      <div class="auth-panel">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-name">Taskdesk</span>
+        </div>
+        <h1 id="authTitle">Sign in</h1>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button id="loginTab" class="tab is-active" type="button">Sign in</button>
+          <button id="registerTab" class="tab" type="button">Create account</button>
+        </div>
+        <form id="authForm" class="form-stack">
+          <label id="nameField" class="field is-hidden">
+            <span>Name</span>
+            <input id="nameInput" name="name" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="emailInput" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="8" required>
+          </label>
+          <p id="authMessage" class="form-message" role="status"></p>
+          <button id="authSubmit" class="primary-btn" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+
+    <main id="appView" class="app-shell is-hidden">
+      <header class="topbar">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <div>
+            <h1>Taskdesk</h1>
+            <p id="userLine"></p>
+          </div>
+        </div>
+        <button id="logoutButton" class="ghost-btn" type="button">Sign out</button>
+      </header>
+
+      <section class="workspace">
+        <aside class="task-editor">
+          <div class="section-heading">
+            <h2 id="taskFormTitle">New task</h2>
+            <button id="cancelEditButton" class="link-btn is-hidden" type="button">Cancel</button>
+          </div>
+          <form id="taskForm" class="form-stack">
+            <label class="field">
+              <span>Title</span>
+              <input id="taskTitle" name="title" maxlength="140" required>
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="taskDescription" name="description" rows="5" maxlength="1000"></textarea>
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span>Status</span>
+                <select id="taskStatus" name="status">
+                  <option value="todo">To do</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Priority</span>
+                <select id="taskPriority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Due date</span>
+              <input id="taskDueDate" name="dueDate" type="date">
+            </label>
+            <p id="taskMessage" class="form-message" role="status"></p>
+            <button id="taskSubmit" class="primary-btn" type="submit">Add task</button>
+          </form>
+        </aside>
+
+        <section class="task-board">
+          <div class="board-tools">
+            <label class="search-field">
+              <span class="visually-hidden">Search tasks</span>
+              <input id="searchInput" type="search" placeholder="Search tasks">
+            </label>
+            <div class="segmented" aria-label="Task filter">
+              <button class="segment is-active" type="button" data-filter="all">All</button>
+              <button class="segment" type="button" data-filter="todo">To do</button>
+              <button class="segment" type="button" data-filter="in-progress">Active</button>
+              <button class="segment" type="button" data-filter="done">Done</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Task statistics">
+            <div class="stat-box">
+              <span id="statTotal">0</span>
+              <small>Total</small>
+            </div>
+            <div class="stat-box">
+              <span id="statActive">0</span>
+              <small>Active</small>
+            </div>
+            <div class="stat-box">
+              <span id="statDone">0</span>
+              <small>Done</small>
+            </div>
+            <div class="stat-box">
+              <span id="statDue">0</span>
+              <small>Due soon</small>
+            </div>
+          </div>
+
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

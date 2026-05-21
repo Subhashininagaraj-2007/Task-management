@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": "usr_be218dc7-24f8-44ad-8b72-77124e045aeb",
+      "name": "sankar",
+      "email": "sankarsn@gmail.com",
+      "passwordHash": "6169f98882a3841afe4f80e342618b3d:ff92695ca902979f07b02b4b03e8e5f87fea8536a747a75916e3bf13db1e2e12",
+      "createdAt": "2026-05-21T05:05:19.910Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk_4a2fad1d-e056-4404-a60e-773502e9b116",
+      "ownerId": "usr_be218dc7-24f8-44ad-8b72-77124e045aeb",
+      "title": "Build Task Manager UI",
+      "description": "Create a responsive task management dashboard with task filtering, priority selection, and status tracking features.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-05-25",
+      "createdAt": "2026-05-21T05:20:52.826Z",
+      "updatedAt": "2026-05-21T05:20:52.826Z"
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-05-21T05:04:12.866Z",
+    "updatedAt": "2026-05-21T05:20:52.829Z"
+  }
+}
